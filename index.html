@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple Music - Bezierjeve krivulje</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at top, #3a0d17 0%, #12060a 60%, #000 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.6rem;
+      background: linear-gradient(90deg, #FB5C74, #FA233B);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    header p {
+      color: #c9a9b0;
+      margin-top: 10px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px 20px;
+    }
+
+    section {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      width: 310px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    section:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(250, 35, 59, 0.35);
+    }
+
+    section h2 {
+      margin: 0 0 15px;
+      font-size: 1.2rem;
+    }
+
+    figure { margin: 0; }
+
+    figcaption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #c9a9b0;
+    }
+
+    code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: #8a6f75;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Apple Music</h1>
+    <p>Risanje znaka z Bezierjevimi krivuljami v HTML5</p>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>Original</h2>
+      <figure>
+        <img src="original.svg" width="256" height="256" alt="Originalni znak Apple Music">
+        <figcaption>Originalna slika znaka</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>1. Canvas</h2>
+      <figure>
+        <canvas id="platno" width="256" height="256">Vaš brskalnik ne podpira canvas.</canvas>
+        <figcaption>Narisano s funkcijo <code>bezierCurveTo</code></figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>2. SVG</h2>
+      <figure>
+        <svg width="256" height="256" viewBox="0 0 512 512" role="img" aria-label="Znak Apple Music v SVG">
+          <defs>
+            <linearGradient id="g" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#FA233B"/>
+              <stop offset="1" stop-color="#FB5C74"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="77" fill="url(#g)"/>
+          <path fill="#fff" d="M199 359 L199 199
+            C199 193 202 189 209 188 L347 160
+            C354 159 358 162 359 170 L359 292
+            C359 302 344 309 314 312
+            C257 321 266 417 344 391
+            C374 380 379 351 379 322 L379 88
+            C379 88 379 68 362 73 L192 108
+            C192 108 179 110 179 126 L179 329
+            C179 339 164 346 134 349
+            C77 358 86 454 164 428
+            C194 417 199 388 199 359 Z"/>
+        </svg>
+        <figcaption>Narisano z značko <code>&lt;svg&gt;</code></figcaption>
+      </figure>
+    </section>
+
+  </main>
+
+  <footer>
+    Projektna naloga 2 &ndash; HTML5
+  </footer>
+
+  <script>
+    var c = document.getElementById("platno");
+    var ctx = c.getContext("2d");
+    ctx.scale(0.5, 0.5); // risemo v 512x512, prikaz 256x256
+
+    // ozadje - zaobljen kvadrat z gradientom
+    var grad = ctx.createLinearGradient(0, 512, 0, 0);
+    grad.addColorStop(0, "#FA233B");
+    grad.addColorStop(1, "#FB5C74");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 512, 512, 77);
+    ctx.fill();
+
+    // nota
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.moveTo(199, 359);
+    ctx.lineTo(199, 199);
+    ctx.bezierCurveTo(199, 193, 202, 189, 209, 188);
+    ctx.lineTo(347, 160);
+    ctx.bezierCurveTo(354, 159, 358, 162, 359, 170);
+    ctx.lineTo(359, 292);
+    ctx.bezierCurveTo(359, 302, 344, 309, 314, 312);
+    ctx.bezierCurveTo(257, 321, 266, 417, 344, 391);
+    ctx.bezierCurveTo(374, 380, 379, 351, 379, 322);
+    ctx.lineTo(379, 88);
+    ctx.bezierCurveTo(379, 88, 379, 68, 362, 73);
+    ctx.lineTo(192, 108);
+    ctx.bezierCurveTo(192, 108, 179, 110, 179, 126);
+    ctx.lineTo(179, 329);
+    ctx.bezierCurveTo(179, 339, 164, 346, 134, 349);
+    ctx.bezierCurveTo(77, 358, 86, 454, 164, 428);
+    ctx.bezierCurveTo(194, 417, 199, 388, 199, 359);
+    ctx.closePath();
+    ctx.fill();
+  </script>
+
+</body>
+</html>
