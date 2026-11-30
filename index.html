@@ -9,6 +9,7 @@
 <body>
 
   <header>
+    <img class="logo" src="original.svg" width="72" height="72" alt="">
     <h1>Apple Music</h1>
     <p>Risanje znaka z Bezierjevimi krivuljami v HTML5</p>
     <nav>
@@ -44,7 +45,7 @@
         </figure>
         <div class="gumbi">
           <button id="gumbNarisi">Nariši postopoma</button>
-          <button id="gumbTocke">Pokaži točke</button>
+          <button id="gumbTocke" class="obroba">Pokaži točke</button>
         </div>
         <p class="opis">
           Znak je narisan z JavaScriptom na značko <code>&lt;canvas&gt;</code>.
@@ -111,7 +112,7 @@
     <!-- POSTOPEK -->
     <section class="info" id="postopek">
       <h2>Postopek izdelave</h2>
-      <ol>
+      <ol class="koraki">
         <li>Prenesli smo originalni znak Apple Music v obliki SVG.</li>
         <li>Iz SVG poti smo prebrali vse točke znaka (velikost 512 &times; 512).</li>
         <li>Kvadratne krivulje (<code>q</code>) iz originala smo pretvorili v kubične,

@@ -7,7 +7,9 @@ body {
   min-height: 100vh;
   font-family: "Segoe UI", Arial, sans-serif;
   color: #fff;
-  background: radial-gradient(circle at top, #3a0d17 0%, #12060a 60%, #000 100%);
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(250, 35, 59, 0.35) 0%, transparent 55%),
+    radial-gradient(circle at top, #2a0a12 0%, #0d0407 60%, #000 100%);
   background-attachment: fixed;
   display: flex;
   flex-direction: column;
@@ -16,13 +18,25 @@ body {
 /* ===== GLAVA ===== */
 header {
   text-align: center;
-  padding: 50px 20px 10px;
+  padding: 55px 20px 10px;
+}
+
+.logo {
+  border-radius: 18px;
+  filter: drop-shadow(0 10px 30px rgba(250, 35, 59, 0.6));
+  animation: lebdi 4s ease-in-out infinite;
+}
+
+@keyframes lebdi {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
 }
 
 header h1 {
-  margin: 0;
-  font-size: 2.6rem;
-  background: linear-gradient(90deg, #FB5C74, #FA233B);
+  margin: 14px 0 0;
+  font-size: 3rem;
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, #FB5C74, #FA233B, #FB5C74);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -30,74 +44,99 @@ header h1 {
 
 header p {
   color: #c9a9b0;
-  margin-top: 10px;
+  margin: 8px 0 0;
+  font-size: 1.05rem;
 }
 
 nav {
-  margin-top: 20px;
-  display: flex;
-  justify-content: center;
+  margin-top: 24px;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 10px;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 nav a {
-  color: #fff;
+  color: #e3d0d4;
   text-decoration: none;
-  padding: 8px 16px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 18px;
+  border-radius: 24px;
   font-size: 0.9rem;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
 nav a:hover {
   background: #FA233B;
-  border-color: #FA233B;
+  color: #fff;
 }
 
 /* ===== VSEBINA ===== */
 main {
   flex: 1;
-  padding: 40px 20px;
+  padding: 40px 20px 20px;
 }
 
 .kartice {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: flex-start;
-  gap: 30px;
+  align-items: stretch;
+  gap: 28px;
 }
 
 .kartica,
 .info {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  padding: 25px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
 
 .kartica {
   text-align: center;
   width: 310px;
-  transition: transform 0.25s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  animation: pojavi 0.6s ease-out backwards;
+}
+
+.kartica:nth-child(2) { animation-delay: 0.12s; }
+.kartica:nth-child(3) { animation-delay: 0.24s; }
+
+@keyframes pojavi {
+  from { opacity: 0; transform: translateY(25px); }
 }
 
 .kartica:hover {
   transform: translateY(-6px);
-  box-shadow: 0 15px 40px rgba(250, 35, 59, 0.35);
+  border-color: rgba(250, 35, 59, 0.5);
+  box-shadow: 0 20px 50px rgba(250, 35, 59, 0.3);
 }
 
 .kartica h2 {
-  margin: 0 0 15px;
-  font-size: 1.2rem;
+  margin: 0 0 18px;
+  font-size: 1.15rem;
+  letter-spacing: 0.3px;
 }
 
 figure { margin: 0; }
 
+figure img,
+figure canvas,
+figure svg {
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 12px 25px rgba(250, 35, 59, 0.35));
+}
+
 figcaption {
-  margin-top: 12px;
+  margin-top: 14px;
   font-size: 0.9rem;
   color: #c9a9b0;
 }
@@ -105,17 +144,18 @@ figcaption {
 .opis {
   text-align: left;
   font-size: 0.88rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: #e3d0d4;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: 14px;
-  margin-bottom: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 16px;
+  margin: 18px 0 0;
 }
 
 code {
   background: rgba(255, 255, 255, 0.1);
   padding: 2px 6px;
   border-radius: 5px;
+  font-family: Consolas, monospace;
   font-size: 0.85em;
 }
 
@@ -124,60 +164,118 @@ code {
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 button {
-  background: #FA233B;
+  background: linear-gradient(180deg, #FB5C74, #FA233B);
   color: #fff;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 9px 14px;
+  white-space: nowrap;
+  border-radius: 12px;
   font-family: inherit;
   font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: transform 0.15s, box-shadow 0.2s;
 }
 
-button:hover { background: #FB5C74; }
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(250, 35, 59, 0.45);
+}
+
+button:active { transform: translateY(0); }
+
+button.obroba {
+  background: transparent;
+  border-color: #FA233B;
+  color: #FB5C74;
+}
 
 /* ===== RAZLAGA IN POSTOPEK ===== */
 .info {
-  max-width: 990px;
-  margin: 40px auto 0;
-  line-height: 1.6;
+  max-width: 986px;
+  margin: 36px auto 0;
+  line-height: 1.65;
   color: #e3d0d4;
 }
 
 .info h2 {
   margin-top: 0;
   color: #fff;
+  border-left: 4px solid #FA233B;
+  padding-left: 12px;
 }
-
-.info li { margin-bottom: 6px; }
 
 #demo {
   display: block;
   width: 100%;
   max-width: 500px;
-  margin: 10px auto;
-  background: rgba(0, 0, 0, 0.35);
-  border-radius: 14px;
+  margin: 14px auto 6px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
   touch-action: none;
-  cursor: pointer;
+  cursor: grab;
 }
+
+#demo:active { cursor: grabbing; }
 
 .koda {
   text-align: center;
   font-family: Consolas, monospace;
   font-size: 0.9rem;
   color: #FFD60A;
+  margin-bottom: 0;
+}
+
+/* koraki postopka z oštevilčenimi krogci */
+.koraki {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: korak;
+}
+
+.koraki li {
+  counter-increment: korak;
+  position: relative;
+  padding: 10px 0 10px 50px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.koraki li:last-child { border-bottom: none; }
+
+.koraki li::before {
+  content: counter(korak);
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FB5C74, #FA233B);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ===== NOGA ===== */
 footer {
   text-align: center;
-  padding: 20px;
+  padding: 24px 20px;
+  margin-top: 40px;
   font-size: 0.85rem;
   color: #8a6f75;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* manj animacij, če uporabnik tako želi */
+@media (prefers-reduced-motion: reduce) {
+  .logo, .kartica { animation: none; }
+  html { scroll-behavior: auto; }
 }
