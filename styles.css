@@ -460,7 +460,15 @@ button.obroba {
   justify-content: center;
   font-weight: 800;
   font-size: 0.85rem;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.izvajalec:hover .avatar {
+  border-color: #FA233B;
+  transform: scale(1.06);
 }
 
 .a1 { background: linear-gradient(135deg, #7F5AF0, #2CB1BC); }
