@@ -11,95 +11,326 @@
   <header>
     <h1>Apple Music</h1>
     <p>Risanje znaka z Bezierjevimi krivuljami v HTML5</p>
+    <nav>
+      <a href="#znaki">Znaki</a>
+      <a href="#bezier">Kaj je Bezierjeva krivulja?</a>
+      <a href="#postopek">Postopek izdelave</a>
+    </nav>
   </header>
 
   <main>
 
-    <section>
-      <h2>Original</h2>
-      <figure>
-        <img src="original.svg" width="256" height="256" alt="Originalni znak Apple Music">
-        <figcaption>Originalna slika znaka</figcaption>
-      </figure>
+    <!-- TRI SLIKE ZNAKA -->
+    <div class="kartice" id="znaki">
+
+      <section class="kartica">
+        <h2>Original</h2>
+        <figure>
+          <img src="original.svg" width="256" height="256" alt="Originalni znak Apple Music">
+          <figcaption>Originalna slika znaka</figcaption>
+        </figure>
+        <p class="opis">
+          Originalni znak Apple Music smo prenesli kot SVG datoteko s strani
+          SVG Repo. Iz njene poti (<code>path</code>) smo prebrali točke, ki
+          smo jih nato uporabili za risanje ostalih dveh znakov.
+        </p>
+      </section>
+
+      <section class="kartica">
+        <h2>1. Canvas</h2>
+        <figure>
+          <canvas id="platno" width="256" height="256">Vaš brskalnik ne podpira canvas.</canvas>
+          <figcaption>Narisano s funkcijo <code>bezierCurveTo</code></figcaption>
+        </figure>
+        <div class="gumbi">
+          <button id="gumbNarisi">Nariši postopoma</button>
+          <button id="gumbTocke">Pokaži točke</button>
+        </div>
+        <p class="opis">
+          Znak je narisan z JavaScriptom na značko <code>&lt;canvas&gt;</code>.
+          Ozadje je zaobljen kvadrat z barvnim prelivom
+          (<code>createLinearGradient</code>). Noto rišemo z
+          <code>moveTo</code>, <code>lineTo</code> in
+          <code>bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)</code>.
+          Z gumbom <em>Pokaži točke</em> vidiš kontrolne točke (rumene)
+          in končne točke (bele) vsake krivulje.
+        </p>
+      </section>
+
+      <section class="kartica">
+        <h2>2. SVG</h2>
+        <figure>
+          <svg width="256" height="256" viewBox="0 0 512 512" role="img" aria-label="Znak Apple Music v SVG">
+            <defs>
+              <linearGradient id="g" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#FA233B"/>
+                <stop offset="1" stop-color="#FB5C74"/>
+              </linearGradient>
+            </defs>
+            <rect width="512" height="512" rx="77" fill="url(#g)"/>
+            <path fill="#fff" d="M199 359 L199 199
+              C199 193 202 189 209 188 L347 160
+              C354 159 358 162 359 170 L359 292
+              C359 302 344 309 314 312
+              C257 321 266 417 344 391
+              C374 380 379 351 379 322 L379 88
+              C379 88 379 68 362 73 L192 108
+              C192 108 179 110 179 126 L179 329
+              C179 339 164 346 134 349
+              C77 358 86 454 164 428
+              C194 417 199 388 199 359 Z"/>
+          </svg>
+          <figcaption>Narisano z značko <code>&lt;svg&gt;</code></figcaption>
+        </figure>
+        <p class="opis">
+          Znak je narisan z značko <code>&lt;svg&gt;</code>. Ozadje je
+          <code>&lt;rect&gt;</code> z zaobljenimi robovi (<code>rx</code>) in
+          prelivom <code>&lt;linearGradient&gt;</code>. Noto riše
+          <code>&lt;path&gt;</code>: ukaz <b>M</b> pomeni premik, <b>L</b> ravno
+          črto, <b>C</b> kubično Bezierjevo krivuljo (enako kot
+          <code>bezierCurveTo</code>), <b>Z</b> pa zapre obliko.
+        </p>
+      </section>
+
+    </div>
+
+    <!-- RAZLAGA BEZIERJEVE KRIVULJE -->
+    <section class="info" id="bezier">
+      <h2>Kaj je Bezierjeva krivulja?</h2>
+      <p>
+        Kubična Bezierjeva krivulja je določena s štirimi točkami: začetno
+        točko, dvema kontrolnima točkama in končno točko. Krivulja gre skozi
+        začetno in končno točko, kontrolni točki pa jo "vlečeta" k sebi in tako
+        določata njeno obliko.
+      </p>
+      <p><b>Poskusi sam:</b> z miško povleci katerokoli točko.</p>
+      <canvas id="demo" width="500" height="260"></canvas>
+      <p class="koda" id="demoKoda"></p>
     </section>
 
-    <section>
-      <h2>1. Canvas</h2>
-      <figure>
-        <canvas id="platno" width="256" height="256">Vaš brskalnik ne podpira canvas.</canvas>
-        <figcaption>Narisano s funkcijo <code>bezierCurveTo</code></figcaption>
-      </figure>
-    </section>
-
-    <section>
-      <h2>2. SVG</h2>
-      <figure>
-        <svg width="256" height="256" viewBox="0 0 512 512" role="img" aria-label="Znak Apple Music v SVG">
-          <defs>
-            <linearGradient id="g" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stop-color="#FA233B"/>
-              <stop offset="1" stop-color="#FB5C74"/>
-            </linearGradient>
-          </defs>
-          <rect width="512" height="512" rx="77" fill="url(#g)"/>
-          <path fill="#fff" d="M199 359 L199 199
-            C199 193 202 189 209 188 L347 160
-            C354 159 358 162 359 170 L359 292
-            C359 302 344 309 314 312
-            C257 321 266 417 344 391
-            C374 380 379 351 379 322 L379 88
-            C379 88 379 68 362 73 L192 108
-            C192 108 179 110 179 126 L179 329
-            C179 339 164 346 134 349
-            C77 358 86 454 164 428
-            C194 417 199 388 199 359 Z"/>
-        </svg>
-        <figcaption>Narisano z značko <code>&lt;svg&gt;</code></figcaption>
-      </figure>
+    <!-- POSTOPEK -->
+    <section class="info" id="postopek">
+      <h2>Postopek izdelave</h2>
+      <ol>
+        <li>Prenesli smo originalni znak Apple Music v obliki SVG.</li>
+        <li>Iz SVG poti smo prebrali vse točke znaka (velikost 512 &times; 512).</li>
+        <li>Kvadratne krivulje (<code>q</code>) iz originala smo pretvorili v kubične,
+            ker naloga zahteva funkcijo <code>bezierCurveTo</code>.</li>
+        <li>S temi točkami smo znak narisali na <code>&lt;canvas&gt;</code>.</li>
+        <li>Iste točke smo uporabili še v znački <code>&lt;svg&gt;</code> z ukazom <code>C</code>.</li>
+        <li>Vse tri slike smo postavili drugo ob drugo in jih primerjali.</li>
+      </ol>
     </section>
 
   </main>
 
   <footer>
-    Projektna naloga 2 &ndash; HTML5
+    Projektna naloga 2 &ndash; HTML5 &middot; 2026
   </footer>
 
   <script>
+    // ===== 1. ZNAK NA CANVAS =====
     var c = document.getElementById("platno");
     var ctx = c.getContext("2d");
     ctx.scale(0.5, 0.5); // risemo v 512x512, prikaz 256x256
 
-    // ozadje - zaobljen kvadrat z gradientom
-    var grad = ctx.createLinearGradient(0, 512, 0, 0);
-    grad.addColorStop(0, "#FA233B");
-    grad.addColorStop(1, "#FB5C74");
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.roundRect(0, 0, 512, 512, 77);
-    ctx.fill();
+    // tocke note: M = zacetek, L = crta, C = bezierCurveTo
+    var pot = [
+      ["M", 199, 359],
+      ["L", 199, 199],
+      ["C", 199, 193, 202, 189, 209, 188],
+      ["L", 347, 160],
+      ["C", 354, 159, 358, 162, 359, 170],
+      ["L", 359, 292],
+      ["C", 359, 302, 344, 309, 314, 312],
+      ["C", 257, 321, 266, 417, 344, 391],
+      ["C", 374, 380, 379, 351, 379, 322],
+      ["L", 379, 88],
+      ["C", 379, 88, 379, 68, 362, 73],
+      ["L", 192, 108],
+      ["C", 192, 108, 179, 110, 179, 126],
+      ["L", 179, 329],
+      ["C", 179, 339, 164, 346, 134, 349],
+      ["C", 77, 358, 86, 454, 164, 428],
+      ["C", 194, 417, 199, 388, 199, 359]
+    ];
 
-    // nota
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath();
-    ctx.moveTo(199, 359);
-    ctx.lineTo(199, 199);
-    ctx.bezierCurveTo(199, 193, 202, 189, 209, 188);
-    ctx.lineTo(347, 160);
-    ctx.bezierCurveTo(354, 159, 358, 162, 359, 170);
-    ctx.lineTo(359, 292);
-    ctx.bezierCurveTo(359, 302, 344, 309, 314, 312);
-    ctx.bezierCurveTo(257, 321, 266, 417, 344, 391);
-    ctx.bezierCurveTo(374, 380, 379, 351, 379, 322);
-    ctx.lineTo(379, 88);
-    ctx.bezierCurveTo(379, 88, 379, 68, 362, 73);
-    ctx.lineTo(192, 108);
-    ctx.bezierCurveTo(192, 108, 179, 110, 179, 126);
-    ctx.lineTo(179, 329);
-    ctx.bezierCurveTo(179, 339, 164, 346, 134, 349);
-    ctx.bezierCurveTo(77, 358, 86, 454, 164, 428);
-    ctx.bezierCurveTo(194, 417, 199, 388, 199, 359);
-    ctx.closePath();
-    ctx.fill();
+    var pokaziTocke = false;
+
+    function narisiOzadje() {
+      var grad = ctx.createLinearGradient(0, 512, 0, 0);
+      grad.addColorStop(0, "#FA233B");
+      grad.addColorStop(1, "#FB5C74");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 512, 512, 77);
+      ctx.fill();
+    }
+
+    // narise prvih "koliko" delov poti
+    function narisiPot(koliko) {
+      ctx.beginPath();
+      for (var i = 0; i < koliko; i++) {
+        var s = pot[i];
+        if (s[0] == "M") ctx.moveTo(s[1], s[2]);
+        if (s[0] == "L") ctx.lineTo(s[1], s[2]);
+        if (s[0] == "C") ctx.bezierCurveTo(s[1], s[2], s[3], s[4], s[5], s[6]);
+      }
+    }
+
+    function narisiTocke() {
+      var x = 0, y = 0;
+      for (var i = 0; i < pot.length; i++) {
+        var s = pot[i];
+        if (s[0] == "C") {
+          // crtkane crte do kontrolnih tock
+          ctx.strokeStyle = "rgba(0,0,0,0.6)";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath();
+          ctx.moveTo(x, y); ctx.lineTo(s[1], s[2]);
+          ctx.moveTo(s[5], s[6]); ctx.lineTo(s[3], s[4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          krog(s[1], s[2], "#FFD60A");
+          krog(s[3], s[4], "#FFD60A");
+        }
+        x = s[s.length - 2];
+        y = s[s.length - 1];
+        krog(x, y, "#ffffff");
+      }
+    }
+
+    function krog(x, y, barva) {
+      ctx.fillStyle = barva;
+      ctx.strokeStyle = "#000";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function narisiZnak() {
+      ctx.clearRect(0, 0, 512, 512);
+      narisiOzadje();
+      narisiPot(pot.length);
+      ctx.closePath();
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      if (pokaziTocke) narisiTocke();
+    }
+
+    narisiZnak();
+
+    // gumb: pokazi / skrij tocke
+    document.getElementById("gumbTocke").onclick = function () {
+      pokaziTocke = !pokaziTocke;
+      this.textContent = pokaziTocke ? "Skrij točke" : "Pokaži točke";
+      narisiZnak();
+    };
+
+    // gumb: risanje del za delom
+    var animacija = null;
+    document.getElementById("gumbNarisi").onclick = function () {
+      clearInterval(animacija);
+      var korak = 1;
+      animacija = setInterval(function () {
+        ctx.clearRect(0, 0, 512, 512);
+        narisiOzadje();
+        narisiPot(korak);
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 6;
+        ctx.stroke();
+        korak++;
+        if (korak > pot.length) {
+          clearInterval(animacija);
+          setTimeout(narisiZnak, 400);
+        }
+      }, 250);
+    };
+
+
+    // ===== 2. DEMO: PREMIKANJE TOCK =====
+    var d = document.getElementById("demo");
+    var dctx = d.getContext("2d");
+    var tocke = [
+      { x: 50,  y: 210, ime: "začetek" },
+      { x: 140, y: 40,  ime: "cp1" },
+      { x: 360, y: 40,  ime: "cp2" },
+      { x: 450, y: 210, ime: "konec" }
+    ];
+    var vlecem = null;
+
+    function narisiDemo() {
+      var p = tocke;
+      dctx.clearRect(0, 0, d.width, d.height);
+
+      // crte do kontrolnih tock
+      dctx.strokeStyle = "rgba(255,255,255,0.35)";
+      dctx.lineWidth = 1.5;
+      dctx.setLineDash([5, 5]);
+      dctx.beginPath();
+      dctx.moveTo(p[0].x, p[0].y); dctx.lineTo(p[1].x, p[1].y);
+      dctx.moveTo(p[3].x, p[3].y); dctx.lineTo(p[2].x, p[2].y);
+      dctx.stroke();
+      dctx.setLineDash([]);
+
+      // krivulja
+      dctx.strokeStyle = "#FB5C74";
+      dctx.lineWidth = 4;
+      dctx.beginPath();
+      dctx.moveTo(p[0].x, p[0].y);
+      dctx.bezierCurveTo(p[1].x, p[1].y, p[2].x, p[2].y, p[3].x, p[3].y);
+      dctx.stroke();
+
+      // tocke z imeni
+      for (var i = 0; i < p.length; i++) {
+        var kontrolna = (i == 1 || i == 2);
+        dctx.fillStyle = kontrolna ? "#FFD60A" : "#ffffff";
+        dctx.beginPath();
+        dctx.arc(p[i].x, p[i].y, 8, 0, Math.PI * 2);
+        dctx.fill();
+        dctx.font = "13px Segoe UI, Arial";
+        dctx.fillText(p[i].ime, p[i].x + 12, p[i].y - 10);
+      }
+
+      document.getElementById("demoKoda").textContent =
+        "ctx.moveTo(" + p[0].x + ", " + p[0].y + ");  ctx.bezierCurveTo(" +
+        p[1].x + ", " + p[1].y + ", " + p[2].x + ", " + p[2].y + ", " +
+        p[3].x + ", " + p[3].y + ");";
+    }
+
+    function miska(e) {
+      var r = d.getBoundingClientRect();
+      return {
+        x: Math.round((e.clientX - r.left) * d.width / r.width),
+        y: Math.round((e.clientY - r.top) * d.height / r.height)
+      };
+    }
+
+    d.addEventListener("pointerdown", function (e) {
+      var m = miska(e);
+      for (var i = 0; i < tocke.length; i++) {
+        if (Math.hypot(tocke[i].x - m.x, tocke[i].y - m.y) < 15) {
+          vlecem = i;
+          d.setPointerCapture(e.pointerId);
+        }
+      }
+    });
+
+    d.addEventListener("pointermove", function (e) {
+      var m = miska(e);
+      if (vlecem !== null) {
+        tocke[vlecem].x = Math.max(0, Math.min(d.width, m.x));
+        tocke[vlecem].y = Math.max(0, Math.min(d.height, m.y));
+        narisiDemo();
+      }
+    });
+
+    d.addEventListener("pointerup", function () { vlecem = null; });
+
+    narisiDemo();
   </script>
 
 </body>

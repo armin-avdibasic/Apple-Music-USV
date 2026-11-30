@@ -1,15 +1,19 @@
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   min-height: 100vh;
   font-family: "Segoe UI", Arial, sans-serif;
   color: #fff;
   background: radial-gradient(circle at top, #3a0d17 0%, #12060a 60%, #000 100%);
+  background-attachment: fixed;
   display: flex;
   flex-direction: column;
 }
 
+/* ===== GLAVA ===== */
 header {
   text-align: center;
   padding: 50px 20px 10px;
@@ -29,32 +33,63 @@ header p {
   margin-top: 10px;
 }
 
+nav {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+nav a:hover {
+  background: #FA233B;
+  border-color: #FA233B;
+}
+
+/* ===== VSEBINA ===== */
 main {
   flex: 1;
+  padding: 40px 20px;
+}
+
+.kartice {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
   gap: 30px;
-  padding: 40px 20px;
 }
 
-section {
+.kartica,
+.info {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 20px;
   padding: 25px;
+}
+
+.kartica {
   text-align: center;
   width: 310px;
   transition: transform 0.25s, box-shadow 0.25s;
 }
 
-section:hover {
+.kartica:hover {
   transform: translateY(-6px);
   box-shadow: 0 15px 40px rgba(250, 35, 59, 0.35);
 }
 
-section h2 {
+.kartica h2 {
   margin: 0 0 15px;
   font-size: 1.2rem;
 }
@@ -67,12 +102,79 @@ figcaption {
   color: #c9a9b0;
 }
 
+.opis {
+  text-align: left;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #e3d0d4;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 14px;
+  margin-bottom: 0;
+}
+
 code {
   background: rgba(255, 255, 255, 0.1);
   padding: 2px 6px;
   border-radius: 5px;
+  font-size: 0.85em;
 }
 
+/* ===== GUMBI ===== */
+.gumbi {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+button {
+  background: #FA233B;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover { background: #FB5C74; }
+
+/* ===== RAZLAGA IN POSTOPEK ===== */
+.info {
+  max-width: 990px;
+  margin: 40px auto 0;
+  line-height: 1.6;
+  color: #e3d0d4;
+}
+
+.info h2 {
+  margin-top: 0;
+  color: #fff;
+}
+
+.info li { margin-bottom: 6px; }
+
+#demo {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 10px auto;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 14px;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.koda {
+  text-align: center;
+  font-family: Consolas, monospace;
+  font-size: 0.9rem;
+  color: #FFD60A;
+}
+
+/* ===== NOGA ===== */
 footer {
   text-align: center;
   padding: 20px;
