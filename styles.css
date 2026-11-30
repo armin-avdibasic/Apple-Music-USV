@@ -312,13 +312,6 @@ button.obroba {
   transform: translateY(-50%);
 }
 
-.ozadje-izvajalci .i3 {
-  left: 50%;
-  bottom: -30px;
-  transform: translateX(-50%);
-  -webkit-text-stroke-color: rgba(255, 255, 255, 0.06);
-}
-
 /* ===== STRANSKA STOLPCA ===== */
 .stranski {
   position: sticky;
